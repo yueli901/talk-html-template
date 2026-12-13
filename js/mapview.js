@@ -87,6 +87,9 @@ var MapView = (function () {
     clone.removeAttribute('hidden');
     clone.className = clone.className.replace(/\b(present|past|future|stack|current)\b/g, '').trim();
     Array.prototype.forEach.call(clone.querySelectorAll('aside.notes'), function (n) { n.remove(); });
+    // The copy is only a picture: its links must not fire, so any click on it opens the slide.
+    clone.setAttribute('inert', '');
+    clone.style.pointerEvents = 'none';
     thumb.appendChild(clone);
     tile.appendChild(thumb);
     var idx = Reveal.getIndices(leaf);
